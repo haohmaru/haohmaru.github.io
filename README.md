@@ -8,7 +8,7 @@
 |                                                          |
 |  $ status                                                |
 |  site ......... online                                   |
-|  content ...... placeholder                              |
+|  made with .... Claude                                   |
 |                                                          |
 |  $ _                                                     |
 |                                                          |
