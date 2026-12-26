@@ -26,6 +26,7 @@
 ```text
 .
 ├── CNAME         custom domain
+├── _headers      security headers
 ├── README.md     this file
 └── index.html    the page itself
 ```
