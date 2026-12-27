@@ -43,8 +43,10 @@ SYNOPSIS
     push to master
 
 DESCRIPTION
-    Files are served as they are. Whatever is on the
-    master branch becomes the live site.
+    The site is served by Cloudflare Pages at
+    haohmaru.com. Files are served as they are.
+    Whatever is on the master branch becomes the
+    live site. _headers sets the security headers.
 
 SEE ALSO
     index.html, CNAME
