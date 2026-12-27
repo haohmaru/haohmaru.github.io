@@ -1,3 +1,5 @@
+[![Made with Claude Code](https://img.shields.io/badge/Made%20with-Claude%20Code-D97757)](https://claude.com/claude-code)
+
 ```text
 +----------------------------------------------------------+
 |  haohmaru.github.io                             [ _ X ]  |
@@ -53,3 +55,14 @@ SEE ALSO
 ```text
 Connection closed.
 ```
+
+## `$ cat tools.txt`
+
+This site and this README were made with [Claude Code](https://claude.com/claude-code).
+
+| Tool | Version (as of 2026-12-27) |
+| --- | --- |
+| Claude Code | 2.1.358 (earlier versions not recorded) |
+| Model | Claude Opus 5.6 (claude-opus-5-6), Claude Fable 5.2 (claude-fable-5-2) |
+| Languages | HTML, CSS |
+| Libraries | none |
