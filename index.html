@@ -9,15 +9,22 @@
 <title>Made with Claude</title>
 <meta name="description" content="A one-page site written with Claude and approved by a person.">
 <meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c6b45'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
+/* Inter and JetBrains Mono, SIL Open Font License 1.1. See fonts/LICENSE-*.txt. */
+@font-face { font-family: "Inter Variable"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono Variable"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); }
 :root {
   --bg: #f3f6f7; --ink: #15232b; --soft: #52636c; --line: #cbd5d9; --card: #ffffff;
   --add-bg: #cfeedd; --add: #0f5a37; --del-bg: #f7dcda; --del: #97302a;
   --claude: #d97757; --claude-ink: #a2452a; --glow: rgba(217, 119, 87, .16);
   --term: #171c20; --term-ink: #e9e4da; --term-soft: #98a2a8; --term-line: #2c343a;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --pad: clamp(1.25rem, 5vw, 4.5rem);
 }
 @media (prefers-color-scheme: dark) {
@@ -70,6 +77,11 @@ svg { display: block; flex: none; }
   border-bottom: 1px solid var(--term-line); color: var(--term-soft); font-size: .75rem; }
 .term-bar i { width: .65rem; height: .65rem; border-radius: 50%; background: #3a444b; }
 .term-bar b { font-weight: 400; margin-left: .4rem; }
+.term-bar button { margin-left: auto; min-height: 1.5rem; padding: 0 .6rem; border: 1px solid var(--term-line);
+  border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.term-bar button:hover { color: #fff; border-color: var(--term-soft); }
+.term-bar button:focus-visible { outline: 2px solid var(--claude); outline-offset: 2px; }
+.wait { visibility: hidden; }
 .term-body { padding: 1rem 1.1rem 1.2rem; }
 .term-name { display: flex; align-items: center; gap: .6rem; color: var(--claude); font-weight: 700;
   font-size: 1rem; margin-bottom: .6rem; }
@@ -96,6 +108,7 @@ li::before { content: counter(n); display: inline-grid; place-items: center; wid
   border-radius: 50%; background: var(--claude); color: #1d120d; font: 700 .875rem var(--mono); }
 h3 { font-size: 1.125rem; margin: .7rem 0 .25rem; }
 li p, .note { color: var(--soft); max-width: 34rem; }
+.counted { margin-top: 1rem; font: .875rem/1.5 var(--mono); }
 
 .stat { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); padding: 0; }
 .stat div { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
@@ -133,15 +146,17 @@ footer p + p { margin-top: .35rem; }
   </div>
   <div class="intro">
     <p class="lead">This page used to say Hello World. Then a person asked <a href="https://claude.com/product/claude-code">Claude Code</a> for something better, and Claude wrote what you are reading now.</p>
-    <div class="term" role="img" aria-label="A terminal session: a person asks Claude Code to make the page better, Claude edits index.html and checks it at phone and desktop sizes, and a person approves.">
+    <div class="term" id="term">
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><b>haohmaru.com</b></div>
-      <div class="term-body" aria-hidden="true">
-        <p class="term-name"><svg><use href="#burst"/></svg>Claude Code</p>
-        <p class="ask">&gt; make this page better</p>
-        <p><span class="co">●</span> Edit index.html <span class="dim">(+1 −1)</span></p>
-        <p><span class="co">●</span> Check at phone and desktop sizes</p>
-        <p class="ok">✓ Approved by a person</p>
-        <p class="dim">&gt; <span class="cursor"></span></p>
+      <div role="img" aria-label="A terminal session: a person asks Claude Code to make the page better, Claude edits index.html and checks it at phone and desktop sizes, and a person approves.">
+        <div class="term-body" aria-hidden="true">
+          <p class="term-name"><svg><use href="#burst"/></svg>Claude Code</p>
+          <p class="ask">&gt; make this page better</p>
+          <p><span class="co">●</span> Edit index.html <span class="dim">(+1 −1)</span></p>
+          <p><span class="co">●</span> Check at phone and desktop sizes</p>
+          <p class="ok">✓ Approved by a person</p>
+          <p class="dim">&gt; <span class="cursor"></span></p>
+        </div>
       </div>
     </div>
   </div>
@@ -151,19 +166,21 @@ footer p + p { margin-top: .35rem; }
     <h2>How a change gets here</h2>
     <ol>
       <li><h3>Ask</h3><p>A person describes what they want in plain words.</p></li>
-      <li><h3>Write</h3><p>Claude writes the HTML, the CSS and the text.</p></li>
+      <li><h3>Write</h3><p>Claude writes the HTML, the CSS, the JavaScript and the text.</p></li>
       <li><h3>Check</h3><p>Claude opens the page at phone and desktop sizes and fixes what looks wrong.</p></li>
       <li><h3>Approve</h3><p>Nothing goes live until a person says yes.</p></li>
     </ol>
   </section>
   <section>
     <h2>What it is made of</h2>
-    <dl class="stat">
-      <div><dt>HTML file</dt><dd>1</dd></div>
-      <div><dt>scripts</dt><dd>0</dd></div>
-      <div><dt>web fonts</dt><dd>0</dd></div>
-      <div><dt>frameworks</dt><dd>0</dd></div>
-    </dl>
+    <div id="made-of">
+      <dl class="stat">
+        <div><dt>HTML file</dt><dd>1</dd></div>
+        <div><dt>scripts</dt><dd>3</dd></div>
+        <div><dt>web fonts</dt><dd>2</dd></div>
+        <div><dt>frameworks</dt><dd>1</dd></div>
+      </dl>
+    </div>
   </section>
 </main>
 <footer>
@@ -173,5 +190,6 @@ footer p + p { margin-top: .35rem; }
   </div>
   <a class="badge" href="https://claude.com/claude-code"><span>Made with</span><span><svg aria-hidden="true"><use href="#burst"/></svg>Claude Code</span></a>
 </footer>
+<script type="module" src="app.js"></script>
 </body>
 </html>

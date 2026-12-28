@@ -1,6 +1,7 @@
 # Generated with Claude Code 2.1.358, Claude Fable 5.2 (claude-fable-5-2)
 # https://claude.com/claude-code
+# Updated 2026-12-28 with Claude Code 2.1.358, Claude Fable 5.2 (claude-fable-5-2)
 /*
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
