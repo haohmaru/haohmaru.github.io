@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="720" height="236" role="img" aria-labelledby="t d">
   <!-- Generated with Claude Code 2.1.358, Claude Fable 5.2 (claude-fable-5-2) -->
   <!-- https://claude.com/claude-code -->
+  <!-- Updated 2026-12-28 with Claude Code 2.1.358, Claude Fable 5.2 (claude-fable-5-2) -->
   <title id="t">Made with Claude.</title>
   <desc id="d">A terminal window showing a diff of index.html: the line Hello World is removed and the line Made with Claude is added.</desc>
   <style>
@@ -25,5 +26,5 @@
   <g transform="translate(30 194)" fill="none" stroke="#d97757" stroke-width="2.6" stroke-linecap="round">
     <path d="M10 1v18M1 10h18M3.6 3.6l12.8 12.8M16.4 3.6 3.6 16.4"/>
   </g>
-  <text x="60" y="210" font-size="15" fill="#e9e4da">haohmaru.com <tspan fill="#98a2a8">· 1 HTML file · 0 scripts · 0 frameworks</tspan></text>
+  <text x="60" y="210" font-size="15" fill="#e9e4da">haohmaru.com <tspan fill="#98a2a8">· 1 HTML file · 3 scripts · 2 web fonts · 1 framework</tspan></text>
 </svg>
