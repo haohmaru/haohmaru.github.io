@@ -11,25 +11,41 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c6b45'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
-  --bg: #f3f6f7; --ink: #15232b; --soft: #52636c; --line: #cbd5d9;
+  --bg: #f3f6f7; --ink: #15232b; --soft: #52636c; --line: #cbd5d9; --card: #ffffff;
   --add-bg: #cfeedd; --add: #0f5a37; --del-bg: #f7dcda; --del: #97302a;
+  --claude: #d97757; --claude-ink: #a2452a; --glow: rgba(217, 119, 87, .16);
+  --term: #171c20; --term-ink: #e9e4da; --term-soft: #98a2a8; --term-line: #2c343a;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --pad: clamp(1.25rem, 5vw, 4.5rem);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f181d; --ink: #e4ecef; --soft: #9aabb3; --line: #2b3a42;
+    --bg: #0f181d; --ink: #e4ecef; --soft: #9aabb3; --line: #2b3a42; --card: #162228;
     --add-bg: #123c2a; --add: #8fe3b6; --del-bg: #43211f; --del: #f0a9a3;
+    --claude-ink: #eb9a78; --glow: rgba(217, 119, 87, .13);
+    --term: #0a1014;
   }
 }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 var(--sans); }
+body { background: var(--bg) radial-gradient(70rem 26rem at 100% 0, var(--glow), transparent 70%) no-repeat;
+  color: var(--ink); font: 1.0625rem/1.6 var(--sans); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid var(--add); outline-offset: 4px; }
+svg { display: block; flex: none; }
 
-.file { padding: 1.25rem var(--pad); font: .875rem/1.5 var(--mono); color: var(--soft); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: 1.1rem var(--pad); }
+.file { font: .875rem/1.5 var(--mono); color: var(--soft); }
+
+.badge { display: inline-flex; align-items: stretch; border-radius: 999px; overflow: hidden;
+  font: 600 .8125rem/1 var(--sans); text-decoration: none; box-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+.badge span { display: inline-flex; align-items: center; gap: .45em; padding: .55em .8em; }
+.badge span:first-child { background: #22292e; color: #f1ede6; padding-left: 1em; }
+.badge span:last-child { background: var(--claude); color: #1d120d; padding-right: 1em; }
+.badge svg { width: 1.05em; height: 1.05em; }
+.badge:hover span:last-child { background: #e38a6b; }
 
 .diff { font-family: var(--mono); }
 .row { display: flex; align-items: baseline; gap: .55em; padding: max(.32em, .75rem) var(--pad);
@@ -40,41 +56,94 @@ a:focus-visible { outline: 3px solid var(--add); outline-offset: 4px; }
 .add { background: var(--add-bg); color: var(--add); font-weight: 700; }
 .add ins { text-decoration: none; }
 
-.lead { padding: 2.25rem var(--pad) 0; max-width: calc(38rem + 2 * var(--pad));
-  font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; text-wrap: pretty; }
+.intro { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  padding: clamp(2rem, 5vw, 3.25rem) var(--pad) 0; }
+.lead { max-width: 38rem; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; text-wrap: pretty; }
+.lead a { color: var(--claude-ink); font-weight: 600; }
+
+.term { max-width: 34rem; width: 100%; border-radius: 14px; overflow: hidden; background: var(--term);
+  color: var(--term-ink); border: 1px solid var(--term-line);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45); font: .875rem/1.7 var(--mono); }
+.term-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem .9rem;
+  border-bottom: 1px solid var(--term-line); color: var(--term-soft); font-size: .75rem; }
+.term-bar i { width: .65rem; height: .65rem; border-radius: 50%; background: #3a444b; }
+.term-bar b { font-weight: 400; margin-left: .4rem; }
+.term-body { padding: 1rem 1.1rem 1.2rem; }
+.term-name { display: flex; align-items: center; gap: .6rem; color: var(--claude); font-weight: 700;
+  font-size: 1rem; margin-bottom: .6rem; }
+.term-name svg { width: 1.25rem; height: 1.25rem; }
+.term-body p { overflow-wrap: anywhere; }
+.term .ask { color: #fff; border: 1px solid var(--term-line); border-radius: 8px; padding: .3rem .7rem;
+  margin-bottom: .6rem; }
+.term .dim { color: var(--term-soft); }
+.term .ok { color: #8fe3b6; }
+.term .co { color: var(--claude); }
+.cursor { display: inline-block; width: .55em; height: 1.05em; vertical-align: text-bottom;
+  background: var(--claude); }
 
 section { margin: clamp(3.5rem, 8vw, 6rem) var(--pad) 0; }
-h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; margin-bottom: 1.5rem; }
-ol { list-style: none; padding: 0; counter-reset: n; display: grid; gap: 0 2.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-li { counter-increment: n; border-top: 1px solid var(--line); padding: 1rem 0 1.75rem; }
-li::before { content: counter(n); font: .875rem var(--mono); color: var(--soft); }
-h3 { font-size: 1.125rem; margin: .35rem 0 .25rem; }
+h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.5rem; line-height: 1.25;
+  letter-spacing: -.015em; margin-bottom: 1.5rem; }
+h2::before { content: ""; width: .6rem; height: .6rem; border-radius: 2px; background: var(--claude);
+  transform: rotate(45deg); flex: none; }
+ol { list-style: none; padding: 0; counter-reset: n; display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+li { counter-increment: n; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.15rem 1.25rem 1.35rem; }
+li::before { content: counter(n); display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
+  border-radius: 50%; background: var(--claude); color: #1d120d; font: 700 .875rem var(--mono); }
+h3 { font-size: 1.125rem; margin: .7rem 0 .25rem; }
 li p, .note { color: var(--soft); max-width: 34rem; }
 
-.stat { font: clamp(1rem, 2.2vw, 1.25rem)/1.9 var(--mono); padding: 0; }
-.stat div { display: flex; gap: 1.5ch; }
-.stat dt { order: 2; }
-.stat dd { font-weight: 700; color: var(--add); }
+.stat { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); padding: 0; }
+.stat div { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 1rem 1.25rem 1.1rem; }
+.stat dt { order: 2; color: var(--soft); font: .875rem/1.4 var(--mono); }
+.stat dd { margin: 0; font: 700 clamp(2.25rem, 5vw, 3rem)/1.1 var(--mono); color: var(--add); }
 
-footer { margin: clamp(3.5rem, 8vw, 6rem) var(--pad) 0; padding: 1.5rem 0 2.5rem;
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  margin: clamp(3.5rem, 8vw, 6rem) var(--pad) 0; padding: 1.5rem 0 2.5rem;
   border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
 footer p + p { margin-top: .35rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .add { animation: write .9s .35s steps(17) backwards; }
   @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="burst" viewBox="0 0 24 24">
+    <path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
 <header>
-  <p class="file">index.html</p>
+  <div class="top">
+    <p class="file">index.html</p>
+    <a class="badge" href="https://claude.com/claude-code"><span>Made with</span><span><svg aria-hidden="true"><use href="#burst"/></svg>Claude Code</span></a>
+  </div>
   <div class="diff">
     <p class="row del"><span aria-hidden="true">-</span><del>Hello World</del></p>
     <h1 class="row add"><span aria-hidden="true">+</span><ins>Made with Claude.</ins></h1>
   </div>
-  <p class="lead">This page used to say Hello World. Then a person asked <a href="https://claude.com/product/claude-code">Claude Code</a> for something better, and Claude wrote what you are reading now.</p>
+  <div class="intro">
+    <p class="lead">This page used to say Hello World. Then a person asked <a href="https://claude.com/product/claude-code">Claude Code</a> for something better, and Claude wrote what you are reading now.</p>
+    <div class="term" role="img" aria-label="A terminal session: a person asks Claude Code to make the page better, Claude edits index.html and checks it at phone and desktop sizes, and a person approves.">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><b>haohmaru.com</b></div>
+      <div class="term-body" aria-hidden="true">
+        <p class="term-name"><svg><use href="#burst"/></svg>Claude Code</p>
+        <p class="ask">&gt; make this page better</p>
+        <p><span class="co">●</span> Edit index.html <span class="dim">(+1 −1)</span></p>
+        <p><span class="co">●</span> Check at phone and desktop sizes</p>
+        <p class="ok">✓ Approved by a person</p>
+        <p class="dim">&gt; <span class="cursor"></span></p>
+      </div>
+    </div>
+  </div>
 </header>
 <main>
   <section>
@@ -97,8 +166,11 @@ footer p + p { margin-top: .35rem; }
   </section>
 </main>
 <footer>
-  <p><a href="https://github.com/haohmaru/haohmaru.github.io">Read the source on GitHub</a></p>
-  <p>An independent site, not affiliated with or endorsed by Anthropic.</p>
+  <div>
+    <p><a href="https://github.com/haohmaru/haohmaru.github.io">Read the source on GitHub</a></p>
+    <p>An independent site, not affiliated with or endorsed by Anthropic.</p>
+  </div>
+  <a class="badge" href="https://claude.com/claude-code"><span>Made with</span><span><svg aria-hidden="true"><use href="#burst"/></svg>Claude Code</span></a>
 </footer>
 </body>
 </html>
