@@ -1,4 +1,14 @@
+<div align="center">
+
+<a href="https://haohmaru.com/"><img src="banner.svg" width="640" alt="A diff of index.html: Hello World removed, Made with Claude added."></a>
+
+<br>
+
+[![Website](https://img.shields.io/badge/Website-haohmaru.com-1c6b45)](https://haohmaru.com/)
 [![Made with Claude Code](https://img.shields.io/badge/Made%20with-Claude%20Code-D97757)](https://claude.com/claude-code)
+[![Commits](https://img.shields.io/badge/Commits-signed%20%26%20verified-2ea44f)](https://github.com/haohmaru/haohmaru.github.io/commits/master)
+
+</div>
 
 ```text
 +----------------------------------------------------------+
@@ -30,6 +40,7 @@
 ├── CNAME         custom domain
 ├── _headers      security headers
 ├── README.md     this file
+├── banner.svg    image at the top of this file
 └── index.html    the page itself
 ```
 

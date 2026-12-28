@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="720" height="236" role="img" aria-labelledby="t d">
+  <title id="t">Made with Claude.</title>
+  <desc id="d">A terminal window showing a diff of index.html: the line Hello World is removed and the line Made with Claude is added.</desc>
+  <style>
+    text { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <clipPath id="c"><rect x="1" y="1" width="718" height="234" rx="14"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="720" height="236" fill="#171c20"/>
+    <rect y="43" width="720" height="62" fill="#43211f"/>
+    <rect y="105" width="720" height="70" fill="#123c2a"/>
+  </g>
+  <rect x="1" y="1" width="718" height="234" rx="14" fill="none" stroke="#2c343a" stroke-width="2"/>
+  <path d="M1 42h718" stroke="#2c343a" stroke-width="2"/>
+  <circle cx="24" cy="22" r="6" fill="#3a444b"/>
+  <circle cx="44" cy="22" r="6" fill="#3a444b"/>
+  <circle cx="64" cy="22" r="6" fill="#3a444b"/>
+  <text x="88" y="27" font-size="13" fill="#98a2a8">index.html</text>
+
+  <text x="30" y="86" font-size="32" fill="#f0a9a3">- <tspan text-decoration="line-through">Hello World</tspan></text>
+  <text x="30" y="153" font-size="38" font-weight="700" fill="#8fe3b6">+ Made with Claude.</text>
+
+  <g transform="translate(30 194)" fill="none" stroke="#d97757" stroke-width="2.6" stroke-linecap="round">
+    <path d="M10 1v18M1 10h18M3.6 3.6l12.8 12.8M16.4 3.6 3.6 16.4"/>
+  </g>
+  <text x="60" y="210" font-size="15" fill="#e9e4da">haohmaru.com <tspan fill="#98a2a8">· 1 HTML file · 0 scripts · 0 frameworks</tspan></text>
+</svg>
